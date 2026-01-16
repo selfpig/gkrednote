@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>✨ 2026 预见未来的自己</title>
+    <style>
+        :root {
+            --primary-pink: #ffdae0;
+            --accent-pink: #ff85a2;
+            --soft-purple: #e2d5f5;
+            --text-color: #5a5a5a;
+            --gradient: linear-gradient(135deg, #fff5f7 0%, #f0f0ff 100%);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body, html { margin: 0; padding: 0; height: 100%; font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif; background: var(--gradient); color: var(--text-color); overflow: hidden; }
+
+        /* 页面基础 */
+        .page { position: absolute; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; transition: all 0.4s ease; }
+        .hidden { display: none !important; }
+
+        /* 封面风格 */
+        #cover { text-align: center; }
+        .cover-card { background: rgba(255, 255, 255, 0.7); padding: 40px 20px; border-radius: 40px; border: 2px solid #fff; backdrop-filter: blur(10px); width: 90%; max-width: 350px; }
+        .cover-title { font-size: 26px; font-weight: bold; color: var(--accent-pink); margin-bottom: 15px; letter-spacing: 1px; }
+        .cover-img { font-size: 60px; margin-bottom: 20px; animation: heartBeat 2s infinite; }
+        @keyframes heartBeat { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        /* 题目卡片 */
+        .quiz-container { background: #fff; border-radius: 30px; width: 90%; max-width: 380px; padding: 40px 25px; box-shadow: 0 20px 40px rgba(255,182,193,0.2); text-align: center; position: relative; }
+        .progress-bar { position: absolute; top: 20px; left: 10%; width: 80%; height: 6px; background: #f0f0f0; border-radius: 10px; overflow: hidden; }
+        .progress-inner { height: 100%; width: 0%; background: var(--accent-pink); transition: width 0.3s; }
+        .q-number { font-size: 13px; color: #ffb6c1; margin-bottom: 15px; letter-spacing: 2px; }
+        .q-text { font-size: 19px; line-height: 1.6; margin-bottom: 35px; min-height: 80px; display: flex; align-items: center; justify-content: center; color: #444; }
+
+        /* 选项按钮 */
+        .btn { border: none; padding: 16px; border-radius: 50px; font-size: 16px; cursor: pointer; transition: all 0.2s; width: 100%; margin: 8px 0; font-weight: 500; }
+        .btn-primary { background: var(--accent-pink); color: white; box-shadow: 0 8px 15px rgba(255,133,162,0.3); }
+        .btn-option { background: #fff5f7; color: var(--text-color); border: 1.5px solid #ffeef1; }
+        .btn-option:active { transform: scale(0.98); background: var(--soft-purple); }
+
+        /* 结果页分享卡片 */
+        #result-page { background: var(--gradient); overflow-y: auto; padding: 40px 20px; }
+        .share-card { background: #fff; padding: 30px 20px; border-radius: 25px; width: 100%; max-width: 350px; position: relative; border: 1px solid #eee; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .result-header { font-size: 12px; color: #bbb; margin-bottom: 20px; border-bottom: 1px dashed #eee; padding-bottom: 10px; display: flex; justify-content: space-between; }
+        .result-title { font-size: 24px; color: var(--accent-pink); margin: 20px 0; font-weight: bold; }
+        .result-desc { font-size: 15px; line-height: 1.8; color: #666; text-align: justify; margin-bottom: 25px; padding: 0 10px; }
+        .result-footer { font-size: 12px; color: #ffb6c1; margin-top: 20px; font-style: italic; }
+        .lock-notice { margin-top: 25px; padding: 15px; background: #fff9fa; border-radius: 15px; font-size: 13px; color: #f091a9; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div id="cover" class="page">
+        <div class="cover-card">
+            <div class="cover-img">🔮</div>
+            <div class="cover-title">2026 预见未来的自己</div>
+            <p style="color:#999; font-size: 14px; line-height: 1.6;">这是一份关于“宽容”的契约<br>由于运势珍贵，每人仅能开启一次</p>
+            <button class="btn btn-primary" style="margin-top:20px;" onclick="startQuiz()">开启我的2026</button>
+        </div>
+    </div>
+
+    <div id="quiz-page" class="page hidden">
+        <div class="quiz-container">
+            <div class="progress-bar"><div class="progress-inner" id="progress"></div></div>
+            <div class="q-number" id="q-idx">1 / 66</div>
+            <div class="q-text" id="q-content">加载中...</div>
+            <div id="options">
+                <button class="btn btn-option" onclick="nextQuestion(2)">是的，我会</button>
+                <button class="btn btn-option" onclick="nextQuestion(1)">我会努力做到</button>
+                <button class="btn btn-option" onclick="nextQuestion(0)">还在思考中</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="result-page" class="page hidden">
+        <div class="share-card" id="capture-area">
+            <div class="result-header">
+                <span>NO.<span id="res-no">889273</span></span>
+                <span>2026 DESTINY CARD</span>
+            </div>
+            <div class="result-title" id="res-title">✨ 暖光治愈者</div>
+            <div class="result-desc" id="res-desc">
+                加载中...
+            </div>
+            <div style="font-size: 40px; margin: 10px 0;">🌸</div>
+            <div class="result-footer">“当你允许一切发生，好运便随之而来。”</div>
+        </div>
+        
+        <div class="lock-notice">
+            🔒 运势已锁定，无法重测。<br>请<b>长按截屏</b>保存这份来自2026年的礼物。
+        </div>
+        <button class="btn btn-primary" style="width: 90%; max-width:350px; margin-top:20px;" onclick="alert('运势已封存，截图发小红书锁住好运哦！')">同步至 2026 好运池</button>
+    </div>
+
+    <script>
+        const questions = [
+            "2026年，你会允许自己偶尔在周末关掉闹钟睡到自然醒吗？", "即使某次尝试失败了，你会温柔地拍拍自己的肩膀说‘没关系’吗？",
+            "你会原谅那个偶尔因为压力大而想吃甜食的自己吗？", "在2026年，你会给自己买一件虽然不实用但真的很喜欢的礼物吗？",
+            "你会允许自己在某些社交场合保持沉默，只做个听众吗？", "如果工作没能达到完美，你会放过那个已经尽力的自己吗？",
+            "你会尝试每天对自己说一句‘你今天真的很棒’吗？", "当你想念一个人的时候，你会允许自己坦诚地表达这份情感吗？",
+            "你会原谅自己偶尔的‘三分钟热度’，并尝试新的可能吗？", "在这一年，你会给自己的房间买一束鲜花，只为取悦自己吗？",
+            "你会允许自己在难过的时候哭出来，而不是一直强撑吗？", "你会原谅那个偶尔想宅在家里、不想社交的自己吗？",
+            "2026年，你会学会拒绝那些让你感到消耗的邀约吗？", "你会对自己过去的某些‘小失误’释怀，不再反复纠结吗？",
+            "你会允许自己去尝试一件从未做过但一直好奇的蠢事吗？", "你会给自己预留一些‘发呆时间’，什么都不想也不做吗？",
+            "如果存钱计划偶尔断了，你会鼓励自己重新开始而非自责吗？", "你会允许自己穿那些让自己舒服、而非别人觉得好看的衣服吗？",
+            "你会原谅那个偶尔也会嫉妒别人的自己，并看清自己的光芒吗？", "2026年，你会给自己一次说走就走的短途旅行吗？",
+            "你会允许自己在忙碌了一周后，彻底切断工作消息吗？", "你会原谅自己还没能成为那个‘理想中的完美大人’吗？",
+            "你会开始相信，你的存在本身就是一种价值，无需比较吗？", "在遇到挫折时，你会像安慰好朋友一样安慰自己吗？",
+            "你会允许自己慢慢来，不强求每一件事都有立竿见影的结果吗？", "你会原谅那个偶尔会感到迷茫、看不清未来的自己吗？",
+            "2026年，你会为自己的一点点进步而大方庆祝吗？", "你会允许自己不再去迎合所有人的喜好吗？",
+            "你会原谅那个偶尔会脆弱、需要别人拥抱的自己吗？", "你会给自己写一封信，感谢一直以来没有放弃的自己吗？",
+            "你会允许自己在美食面前，先享受当下，再去考虑热量吗？", "你会原谅那个偶尔控制不住情绪的自己，并学习与它相处吗？",
+            "2026年，你会尝试在一个午后，只为自己煮一杯咖啡或茶吗？", "你会允许自己承认‘我累了’，并心安理得地休息吗？",
+            "你会原谅那个曾经为了别人而忽略自己感受的过去吗？", "你会给自己创造一个安全感十足的小角落，只属于你自己吗？",
+            "你会允许自己不再去证明给谁看，只为自己而活吗？", "你会原谅那个偶尔想偷懒、不想运动的身体吗？",
+            "在2026年，你会学会对自己的内心需求说‘Yes’吗？", "你会允许自己拥有一些‘毫无意义’的爱好，只要它让你快乐吗？",
+            "你会原谅那个偶尔也会敏感、想太多的自己吗？", "你会尝试在镜子前，认真端详并喜欢自己的每一个特征吗？",
+            "你会允许自己不去参加那个并不想去的聚会吗？", "你会原谅那个还没能赚到‘足够多’钱的自己吗？",
+            "2026年，你会学会把‘我必须’换成‘我想要’吗？", "你会允许自己在深夜里听一些感伤的歌，去释放情绪吗？",
+            "你会原谅那个曾经为了合群而改变自己的时刻吗？", "你会尝试每天找出一件发生在自己身上的‘小确幸’吗？",
+            "你会允许自己不去争夺那个让你感到疲惫的‘第一名’吗？", "你会原谅那个偶尔会犯错、会弄丢东西的自己吗？",
+            "在2026年，你会拥有一场没有任何目的地的散步吗？", "你会允许自己对不喜欢的人保持礼貌的距离吗？",
+            "你会原谅那个偶尔会因为小事而纠结半天的自己吗？", "你会尝试在每一个清晨，给自己一个微笑吗？",
+            "你会允许自己不再背负那些不属于你的期待吗？", "你会原谅那个曾经不够勇敢、没能说出心里话的自己吗？",
+            "2026年，你会愿意花时间去治愈自己那些细小的伤口吗？", "你会允许自己拥有一颗永远好奇、偶尔幼稚的童心吗？",
+            "你会原谅那个偶尔会感到孤独、渴望陪伴的灵魂吗？", "你会尝试记录下每一个让你心动的瞬间吗？",
+            "你会允许自己在这个快节奏的世界里，保持自己的步调吗？", "你会原谅那个偶尔会自我怀疑、觉得不够好的瞬间吗？",
+            "2026年，你会坚定地站在自己这一边吗？", "你会允许自己去爱一个让你感到放松、而不是压力的人吗？",
+            "你会原谅那个过去一年里所有没能完成的计划吗？", "2026年，你会决定成为自己最好的盟友吗？"
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+
+        // 页面加载检查
+        window.onload = function() {
+            const saved = localStorage.getItem('user_destiny_2026');
+            if (saved) {
+                showFinalResult(JSON.parse(saved));
+            }
+        };
+
+        function startQuiz() {
+            document.getElementById('cover').classList.add('hidden');
+            document.getElementById('quiz-page').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            document.getElementById('q-idx').innerText = `${currentIdx + 1} / ${questions.length}`;
+            document.getElementById('q-content').innerText = questions[currentIdx];
+            document.getElementById('progress').style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
+        }
+
+        function nextQuestion(s) {
+            score += s;
+            if (currentIdx < questions.length - 1) {
+                currentIdx++;
+                showQuestion();
+            } else {
+                calculateResult();
+            }
+        }
+
+        function calculateResult() {
+            const titles = ["🌟 星光领跑者", "🍃 自由穿行者", "🍵 岁月静好家", "🎨 灵感艺术家", "🦋 破茧成蝶者"];
+            const descs = [
+                "2026年，你的宽容将化作无坚不摧的勇气。你会发现，当你不再强求结果，事业和财富反而会以一种奇迹般的方式向你奔涌而来。你是自己生命里的锦鲤，万事皆胜意。",
+                "这一年，你会活得很‘轻盈’。因为学会了原谅自己，你不再背负沉重的枷锁。这种松弛感会让你散发出迷人的魅力，吸引到同样高质量的灵魂伴侣，感情世界丰盈而纯粹。",
+                "你与世界的节奏达成了和解。2026年的你，财富稳步增长，身体前所未有的健康。你在平凡的生活中开出了花，所有的焦虑都将在你的温柔中融化。平安喜乐是你的主旋律。",
+                "你的内心世界在2026年将变得极度丰富。由于你允许自己‘虚度光阴’，那些惊人的创造力和运气将在这些时刻爆发。你会成为朋友圈里最让人羡慕的宝藏女孩，总能遇到惊喜。",
+                "经历了一场由内而外的蜕变，你终于学会了爱自己。2026年是你全面丰收的一年，无论是物质还是情感，你所期待的都会在秋天之前如约而至。你是最耀眼的破茧之蝶。"
+            ];
+            
+            const resIdx = score % titles.length;
+            const resData = {
+                title: titles[resIdx],
+                desc: descs[resIdx],
+                no: Math.floor(Math.random() * 900000) + 100000
+            };
+
+            // 锁定结果
+            localStorage.setItem('user_destiny_2026', JSON.stringify(resData));
+            showFinalResult(resData);
+        }
+
+        function showFinalResult(data) {
+            document.getElementById('cover').classList.add('hidden');
+            document.getElementById('quiz-page').classList.add('hidden');
+            document.getElementById('result-page').classList.remove('hidden');
+            
+            document.getElementById('res-title').innerText = data.title;
+            document.getElementById('res-desc').innerText = data.desc;
+            document.getElementById('res-no').innerText = data.no;
+        }
+    </script>
+</body>
+</html>
